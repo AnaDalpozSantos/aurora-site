@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#46382D" />
+  <meta
+    name="description"
+    content="AURORA Digital Studio — sites, sistemas e catálogos digitais sob medida. Abra os sistemas modelo e teste no portfólio."
+  />
+  <meta property="og:title" content="AURORA — Digital Studio" />
+  <meta property="og:description" content="Toda grande ideia merece um novo horizonte. Sites e sistemas sob medida." />
+  <title>AURORA — Digital Studio</title>
+
+  <link rel="icon" type="image/png" href="img/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <!-- ===== Ícones (sprite) ===== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-up-right" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-window" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.8"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 8h12l1 12H5zM9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1.5c.7 5.6 2.9 8.8 10.5 10.5-7.6 1.7-9.8 4.9-10.5 10.5-.7-5.6-2.9-8.8-10.5-10.5C9.1 10.3 11.3 7.1 12 1.5z"/></symbol>
+  </svg>
+
+  <!-- ===== Abertura ===== -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <img src="img/logo-full-light.png" alt="" width="380" height="116" />
+  </div>
+
+  <!-- ===== Cursor personalizado (só em mouse) ===== -->
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"><span id="cursor-label"></span></div>
+
+  <!-- ===== Navegação ===== -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="AURORA — início">
+        <img src="img/logo-word-dark.png" alt="AURORA" width="140" height="20" />
+      </a>
+
+      <nav class="nav" id="nav-menu" aria-label="Principal">
+        <a href="#inicio" class="nav-link">Início</a>
+        <a href="#portfolio" class="nav-link">Portfólio</a>
+        <a href="#solucoes" class="nav-link">Soluções</a>
+        <a href="#sobre" class="nav-link">Sobre</a>
+        <a href="#contato" class="btn btn-primary btn-sm magnetic nav-cta" data-wa>
+          <svg class="i i-fill" aria-hidden="true"><use href="#i-wa"/></svg>
+          <span>WhatsApp</span>
+        </a>
+      </nav>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-menu">
+        <span></span><span></span>
+      </button>
+    </div>
+    <span class="progress" id="progress" aria-hidden="true"></span>
+  </header>
+
+  <main>
+    <!-- ================= 1. INÍCIO ================= -->
+    <section class="hero" id="inicio">
+      <canvas class="aurora-canvas" id="aurora-hero" aria-hidden="true"></canvas>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="kicker reveal"><span class="kicker-line"></span>Digital Studio</p>
+          <h1 id="hero-title">Toda grande ideia merece um <em>novo horizonte.</em></h1>
+          <p class="hero-sub reveal" data-delay="500">Sites e sistemas sob medida.</p>
+          <div class="hero-actions reveal" data-delay="650">
+            <a href="#portfolio" class="btn btn-primary magnetic">
+              <span>Ver portfólio</span>
+              <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a href="#contato" class="btn btn-ghost magnetic" data-wa>
+              <svg class="i i-fill" aria-hidden="true"><use href="#i-wa"/></svg>
+              <span>Falar no WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Composição flutuante (reage ao mouse) -->
+        <div class="hero-stage" id="hero-stage" aria-hidden="true">
+          <svg class="stage-arc" viewBox="0 0 400 170" fill="none">
+            <defs>
+              <linearGradient id="arcGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#8B6F56" stop-opacity="0"/>
+                <stop offset=".35" stop-color="#8B6F56"/>
+                <stop offset=".7" stop-color="#46382D"/>
+                <stop offset="1" stop-color="#46382D" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path id="arc-path" d="M10 160 C 90 18, 310 18, 390 160" stroke="url(#arcGrad)" stroke-width="2.6" stroke-linecap="round"/>
+            <g id="arc-star"><path class="star-shape" d="M0 -15 C 2 -5 5 -2 15 0 C 5 2 2 5 0 15 C -2 5 -5 2 -15 0 C -5 -2 -2 -5 0 -15Z"/></g>
+          </svg>
+
+          <div class="float f-browser" data-depth="0.6">
+            <div class="mini-bar"><i></i><i></i><i></i></div>
+            <div class="mini-page">
+              <div class="mini-hero"><span></span><span></span></div>
+              <div class="mini-cards"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+
+          <div class="float f-phone" data-depth="1.2">
+            <div class="fp-top">Mesa 04</div>
+            <div class="fp-row"><span>Smash Duplo</span><b>34,90</b></div>
+            <div class="fp-row"><span>Batata Rústica</span><b>18,00</b></div>
+            <div class="fp-btn">Enviar para cozinha</div>
+          </div>
+
+          <div class="float f-ticket" id="f-ticket" data-depth="1.8" data-step="0">
+            <div class="t-head"><b>#043</b><span>Mesa 04</span></div>
+            <div class="t-status" id="t-status">Novo pedido</div>
+            <div class="t-bar"><i></i></div>
+          </div>
+
+          <div class="float f-chip c1" data-depth="2.4"><svg class="i i-fill" aria-hidden="true"><use href="#i-star"/></svg>QR Code</div>
+          <div class="float f-chip c2" data-depth="1.4"><svg class="i i-fill" aria-hidden="true"><use href="#i-star"/></svg>100% web</div>
+        </div>
+      </div>
+
+      <a href="#portfolio" class="scroll-hint" aria-label="Ir para o portfólio"><span>role</span><i></i></a>
+    </section>
+
+    <!-- ===== Faixa em movimento ===== -->
+    <div class="marquee" id="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marquee-track">
+        <span class="mq-item">Sites<svg class="i i-fill"><use href="#i-star"/></svg></span>
+        <span class="mq-item">Sistemas<svg class="i i-fill"><use href="#i-star"/></svg></span>
+        <span class="mq-item">Catálogos<svg class="i i-fill"><use href="#i-star"/></svg></span>
+        <span class="mq-item">QR Code<svg class="i i-fill"><use href="#i-star"/></svg></span>
+        <span class="mq-item">Cardápios digitais<svg class="i i-fill"><use href="#i-star"/></svg></span>
+        <span class="mq-item">Tempo real<svg class="i i-fill"><use href="#i-star"/></svg></span>
+        <span class="mq-item">WhatsApp<svg class="i i-fill"><use href="#i-star"/></svg></span>
+      </div>
+    </div>
+
+    <!-- ================= 2. PORTFÓLIO (DESTAQUE) ================= -->
+    <section class="portfolio" id="portfolio">
+      <div class="pf-bg" aria-hidden="true">
+        <span class="pf-glow g1"></span>
+        <span class="pf-glow g2"></span>
+        <span class="pf-word" id="pf-word">PORTFÓLIO</span>
+      </div>
+
+      <div class="container">
+        <header class="pf-head">
+          <div>
+            <p class="kicker kicker-light reveal"><span class="kicker-line"></span>Portfólio</p>
+            <h2 class="pf-title reveal" data-delay="100">Abra. Clique. <em>Teste.</em></h2>
+            <p class="pf-sub reveal" data-delay="200">Modelos funcionando de verdade.</p>
+          </div>
+
+          <div class="filters reveal" data-delay="250" role="group" aria-label="Filtrar projetos">
+            <button class="filter-btn active" data-filter="all" aria-pressed="true">Todos</button>
+            <button class="filter-btn" data-filter="sistema" aria-pressed="false">Sistemas</button>
+            <button class="filter-btn" data-filter="catalogo" aria-pressed="false">Catálogos</button>
+          </div>
+        </header>
+
+        <!--
+          ╔══════════════════════════════════════════════════════════════╗
+          ║ COMO ADICIONAR UM NOVO PROJETO                               ║
+          ║ 1. Copie um bloco <article class="project-card"> abaixo      ║
+          ║    (cole antes do card "Seu projeto aqui").                  ║
+          ║ 2. Troque data-category (sistema | catalogo).                ║
+          ║ 3. Troque os 2 links: "Visão do cliente" (href da pv-wrap    ║
+          ║    e do botão principal) e "admin.html".                     ║
+          ║ Não precisa mexer em mais nada — o JS não depende do card.   ║
+          ╚══════════════════════════════════════════════════════════════╝
+        -->
+        <div class="pf-grid" id="pf-grid">
+
+          <!-- PROJETO 1 — DESTAQUE · Pedido na mesa -->
+          <article class="project-card featured reveal" data-category="sistema" data-tilt>
+            <a class="pv-wrap" href="https://anadalpozsantos.github.io/sistema_pedidomesa_AURORA/" target="_blank" rel="noopener noreferrer" data-cursor="Abrir" aria-label="Abrir demo: Pedido na mesa (visão do cliente)">
+              <div class="pv pv-system" data-step="0" aria-hidden="true">
+                <span class="pv-badge"><i class="pulse"></i>Demo online</span>
+                <div class="pv-stage">
+                  <div class="pv-phone">
+                    <div class="pv-top">Mesa 04</div>
+                    <div class="pv-row"><span>Smash Duplo</span><b>34,90</b></div>
+                    <div class="pv-row"><span>Batata Rústica</span><b>18,00</b></div>
+                    <div class="pv-send"><span class="s0">Enviar para cozinha</span><span class="s1">Enviado ✓</span></div>
+                  </div>
+                  <div class="pv-link"><i></i></div>
+                  <div class="pv-tablet">
+                    <div class="pv-top">Cozinha</div>
+                    <div class="pv-cols">
+                      <div><em>Novos</em></div>
+                      <div><em>Preparo</em></div>
+                      <div><em>Pronto</em></div>
+                      <div class="pv-ticket"><b>#043</b><span>Mesa 04</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </a>
+            <div class="card-body">
+              <div class="card-meta"><span class="card-type">Sistema web</span><span class="card-index">01</span></div>
+              <h3>Pedido <em>na mesa</em></h3>
+              <p>O cliente pede pelo QR Code. A cozinha recebe na hora.</p>
+              <ul class="chips"><li>QR Code</li><li>Tempo real</li></ul>
+              <div class="card-links">
+                <a class="card-link main" href="https://anadalpozsantos.github.io/sistema_pedidomesa_AURORA/" target="_blank" rel="noopener noreferrer">
+                  <span>Visão do cliente</span>
+                  <svg class="i" aria-hidden="true"><use href="#i-up-right"/></svg>
+                </a>
+                <a class="card-link" href="https://anadalpozsantos.github.io/sistema_pedidomesa_AURORA/admin.html" target="_blank" rel="noopener noreferrer">
+                  <span>Painel da cozinha</span>
+                  <svg class="i" aria-hidden="true"><use href="#i-up-right"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJETO 2 · Pedido na mesa + histórico -->
+          <article class="project-card reveal" data-category="sistema" data-tilt data-delay="100">
+            <a class="pv-wrap" href="https://anadalpozsantos.github.io/sistema_pedidomesa_ehistorico_AURORA/" target="_blank" rel="noopener noreferrer" data-cursor="Abrir" aria-label="Abrir demo: Pedido na mesa + histórico (visão do cliente)">
+              <div class="pv pv-history" aria-hidden="true">
+                <div class="pv-stage">
+                  <div class="pv-tablet wide">
+                    <div class="pv-top"><span>Histórico</span><small>hoje</small></div>
+                    <div class="pv-orders">
+                      <div class="pv-order"><b>#041</b><span>Mesa 02</span><em class="st done">Entregue</em><i>R$ 52,90</i></div>
+                      <div class="pv-order"><b>#042</b><span>Mesa 07</span><em class="st done">Entregue</em><i>R$ 38,00</i></div>
+                      <div class="pv-order"><b>#043</b><span>Mesa 04</span><em class="st prep">Preparando</em><i>R$ 87,80</i></div>
+                      <div class="pv-order"><b>#044</b><span>Mesa 01</span><em class="st new">Novo</em><i>R$ 29,90</i></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </a>
+            <div class="card-body">
+              <div class="card-meta"><span class="card-type">Sistema web</span><span class="card-index">02</span></div>
+              <h3>Mesa <em>+ histórico</em></h3>
+              <p>Tudo que foi pedido fica salvo e organizado.</p>
+              <ul class="chips"><li>Histórico</li><li>Cozinha</li></ul>
+              <div class="card-links">
+                <a class="card-link main" href="https://anadalpozsantos.github.io/sistema_pedidomesa_ehistorico_AURORA/" target="_blank" rel="noopener noreferrer">
+                  <span>Visão do cliente</span>
+                  <svg class="i" aria-hidden="true"><use href="#i-up-right"/></svg>
+                </a>
+                <a class="card-link" href="https://anadalpozsantos.github.io/sistema_pedidomesa_ehistorico_AURORA/admin.html" target="_blank" rel="noopener noreferrer">
+                  <span>Cozinha + histórico</span>
+                  <svg class="i" aria-hidden="true"><use href="#i-up-right"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJETO 3 · Cardápio + Admin -->
+          <article class="project-card reveal" data-category="catalogo" data-tilt data-delay="200">
+            <a class="pv-wrap" href="https://anadalpozsantos.github.io/aurora_cardapioeAdmin/" target="_blank" rel="noopener noreferrer" data-cursor="Abrir" aria-label="Abrir demo: Cardápio + Admin (visão do cliente)">
+              <div class="pv pv-menu" data-tab="0" aria-hidden="true">
+                <div class="pv-stage">
+                  <div class="pv-phone tall">
+                    <div class="pv-top">Burger House</div>
+                    <div class="pv-chips"><span>Burgers</span><span>Porções</span><span>Bebidas</span></div>
+                    <div class="pv-groups">
+                      <div class="pv-grp g0"><div class="pv-row"><span>Clássico da Casa</span><b>29,90</b></div><div class="pv-row"><span>Smash Duplo</span><b>34,90</b></div><div class="pv-row"><span>Bacon Crunch</span><b>36,90</b></div></div>
+                      <div class="pv-grp g1"><div class="pv-row"><span>Batata Rústica</span><b>18,00</b></div><div class="pv-row"><span>Onion Rings</span><b>21,00</b></div><div class="pv-row"><span>Frango Crocante</span><b>26,00</b></div></div>
+                      <div class="pv-grp g2"><div class="pv-row"><span>Refrigerante</span><b>7,00</b></div><div class="pv-row"><span>Suco natural</span><b>10,00</b></div><div class="pv-row"><span>Milkshake</span><b>19,90</b></div></div>
+                    </div>
+                  </div>
+                  <div class="pv-panel">
+                    <div class="pv-top">Painel</div>
+                    <div class="pv-sw sw0"><span>Clássico</span><i></i></div>
+                    <div class="pv-sw sw1"><span>Smash</span><i></i></div>
+                    <div class="pv-sw sw2"><span>Bacon</span><i></i></div>
+                  </div>
+                </div>
+              </div>
+            </a>
+            <div class="card-body">
+              <div class="card-meta"><span class="card-type">Catálogo + painel</span><span class="card-index">03</span></div>
+              <h3>Cardápio <em>+ admin</em></h3>
+              <p>O dono edita preços e itens. O cardápio atualiza.</p>
+              <ul class="chips"><li>Edição fácil</li><li>Celular</li></ul>
+              <div class="card-links">
+                <a class="card-link main" href="https://anadalpozsantos.github.io/aurora_cardapioeAdmin/" target="_blank" rel="noopener noreferrer">
+                  <span>Visão do cliente</span>
+                  <svg class="i" aria-hidden="true"><use href="#i-up-right"/></svg>
+                </a>
+                <a class="card-link" href="https://anadalpozsantos.github.io/aurora_cardapioeAdmin/admin.html" target="_blank" rel="noopener noreferrer">
+                  <span>Painel do dono</span>
+                  <svg class="i" aria-hidden="true"><use href="#i-up-right"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- VAGA: a ideia do cliente -->
+          <article class="project-card slot reveal" data-category="slot" data-delay="300">
+            <div class="slot-inner">
+              <span class="slot-plus"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span>
+              <div>
+                <h3>Seu projeto <em>aqui</em></h3>
+                <p>Tem uma ideia? Vamos criar juntos.</p>
+              </div>
+              <a href="#contato" class="btn btn-sand btn-sm magnetic" data-wa data-wa-msg="Olá! Vi o portfólio da AURORA e quero criar o meu projeto.">
+                <svg class="i i-fill" aria-hidden="true"><use href="#i-wa"/></svg>
+                <span>Falar no WhatsApp</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. SOLUÇÕES ================= -->
+    <section class="solutions" id="solucoes">
+      <div class="container">
+        <header class="sec-head">
+          <p class="kicker reveal"><span class="kicker-line"></span>Soluções</p>
+          <h2 class="reveal" data-delay="100">O que a AURORA <em>cria</em></h2>
+        </header>
+
+        <div class="sol-grid">
+          <article class="sol-card reveal" data-spot>
+            <span class="sol-icon"><svg class="i" aria-hidden="true"><use href="#i-window"/></svg></span>
+            <span class="sol-num">01</span>
+            <h3>Sites e páginas</h3>
+            <p>Presença que convence.</p>
+          </article>
+          <article class="sol-card reveal" data-spot data-delay="100">
+            <span class="sol-icon"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg></span>
+            <span class="sol-num">02</span>
+            <h3>Sistemas web</h3>
+            <p>Rotinas no automático.</p>
+          </article>
+          <article class="sol-card reveal" data-spot data-delay="200">
+            <span class="sol-icon"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg></span>
+            <span class="sol-num">03</span>
+            <h3>Cardápios e catálogos</h3>
+            <p>Do celular ao pedido.</p>
+          </article>
+          <article class="sol-card reveal" data-spot data-delay="300">
+            <span class="sol-icon"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg></span>
+            <span class="sol-num">04</span>
+            <h3>Sob medida</h3>
+            <p>Sua ideia, do zero.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. SOBRE ================= -->
+    <section class="about" id="sobre">
+      <div class="container">
+        <p class="kicker reveal"><span class="kicker-line"></span>Sobre</p>
+        <p class="scrub" id="about-scrub">A AURORA une criatividade, tecnologia e propósito para transformar ideias em experiências digitais que funcionam.</p>
+
+        <div class="pillars">
+          <div class="pillar reveal">
+            <span>01</span>
+            <h3>Criatividade</h3>
+            <p>Ideias que se destacam.</p>
+          </div>
+          <div class="pillar reveal" data-delay="100">
+            <span>02</span>
+            <h3>Tecnologia</h3>
+            <p>Sistemas que funcionam.</p>
+          </div>
+          <div class="pillar reveal" data-delay="200">
+            <span>03</span>
+            <h3>Propósito</h3>
+            <p>Soluções pensadas para pessoas.</p>
+          </div>
+        </div>
+
+        <div class="maker reveal">
+          <span class="maker-avatar"><img src="img/logo-symbol-light.png" alt="" width="40" height="27" /></span>
+          <p>Estúdio independente, criado por uma profissional de tecnologia em formação.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. CONTATO ================= -->
+    <section class="contact" id="contato">
+      <canvas class="aurora-canvas" id="aurora-contact" aria-hidden="true"></canvas>
+      <div class="container contact-inner">
+        <p class="kicker kicker-light reveal"><span class="kicker-line"></span>Contato</p>
+        <h2 class="reveal" data-delay="100">Vamos tirar sua ideia <em>do papel?</em></h2>
+        <a href="#contato" class="btn-wa magnetic reveal" data-wa data-delay="250" data-strength="0.25">
+          <span class="btn-wa-icon"><svg class="i i-fill" aria-hidden="true"><use href="#i-wa"/></svg></span>
+          <span class="btn-wa-text">Chamar no WhatsApp</span>
+          <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= RODAPÉ ================= -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="#inicio" aria-label="AURORA — voltar ao topo"><img src="img/logo-word-light.png" alt="AURORA" width="120" height="17" /></a>
+      <nav class="footer-links" aria-label="Rodapé">
+        <a href="#portfolio">Portfólio</a>
+        <a href="#solucoes">Soluções</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <p>&copy; <span id="year"></span> AURORA Digital Studio</p>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante do WhatsApp -->
+  <a href="#contato" class="wa-float magnetic" data-wa aria-label="Falar no WhatsApp">
+    <svg class="i i-fill" aria-hidden="true"><use href="#i-wa"/></svg>
+  </a>
+
+  <div class="grain" aria-hidden="true"></div>
+</body>
+</html>
