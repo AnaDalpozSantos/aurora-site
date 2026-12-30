@@ -166,6 +166,16 @@
       </div>
 
       <div class="container">
+        <!--
+          ╔══════════════════════════════════════════════════════════════╗
+          ║ COMO ADICIONAR UMA NOVA CATEGORIA NO FILTRO                  ║
+          ║ 1. Copie um <button class="filter-btn"> abaixo.              ║
+          ║ 2. Troque data-filter (ex.: "beleza", "lojas", "sites")      ║
+          ║    e o texto visível do botão.                               ║
+          ║ 3. Use o mesmo nome em data-category nos cards da categoria  ║
+          ║    (pode usar mais de um, separado por espaço).              ║
+          ╚══════════════════════════════════════════════════════════════╝
+        -->
         <header class="pf-head">
           <div>
             <p class="kicker kicker-light reveal"><span class="kicker-line"></span>Portfólio</p>
@@ -175,26 +185,97 @@
 
           <div class="filters reveal" data-delay="250" role="group" aria-label="Filtrar projetos">
             <button class="filter-btn active" data-filter="all" aria-pressed="true">Todos</button>
-            <button class="filter-btn" data-filter="sistema" aria-pressed="false">Sistemas</button>
-            <button class="filter-btn" data-filter="catalogo" aria-pressed="false">Catálogos</button>
+            <button class="filter-btn" data-filter="cestas" aria-pressed="false">Cestas</button>
+            <button class="filter-btn" data-filter="restaurantes" aria-pressed="false">Restaurantes</button>
           </div>
         </header>
 
         <!--
           ╔══════════════════════════════════════════════════════════════╗
           ║ COMO ADICIONAR UM NOVO PROJETO                               ║
-          ║ 1. Copie um bloco <article class="project-card"> abaixo      ║
-          ║    (cole antes do card "Seu projeto aqui").                  ║
-          ║ 2. Troque data-category (sistema | catalogo).                ║
-          ║ 3. Troque os 2 links: "Visão do cliente" (href da pv-wrap    ║
-          ║    e do botão principal) e "admin.html".                     ║
-          ║ Não precisa mexer em mais nada — o JS não depende do card.   ║
+          ║ 1. Copie o "MOLDE PARA NOVO PROJETO" (no fim da grade) e     ║
+          ║    cole antes do card "Seu projeto aqui".                    ║
+          ║ 2. Troque data-category (ex.: cestas | restaurantes),        ║
+          ║    o número em card-index, título, descrição, tags e links.  ║
+          ║ 3. Não precisa mexer no JS — a grade e as animações se       ║
+          ║    ajustam sozinhas.                                         ║
           ╚══════════════════════════════════════════════════════════════╝
         -->
         <div class="pf-grid" id="pf-grid">
 
-          <!-- PROJETO 1 — DESTAQUE · Pedido na mesa -->
-          <article class="project-card featured reveal" data-category="sistema" data-tilt>
+          <!-- PROJETO 1 — DESTAQUE · Amor Doce (Catálogo de cestas + Monte sua cesta) -->
+          <article class="project-card featured reveal" data-category="cestas" data-tilt>
+            <a class="pv-wrap" href="https://anadalpozsantos.github.io/amordoce-system/" target="_blank" rel="noopener noreferrer" data-cursor="Abrir" aria-label="Abrir demo: Cestas e Monte sua cesta">
+              <div class="pv pv-baskets" data-tab="0" aria-hidden="true">
+                <span class="pv-badge"><i class="pulse"></i>Demo online</span>
+                <div class="pv-stage">
+                  <div class="pv-phone tall pv-bphone">
+                    <div class="pv-top"><span>Amor Doce</span><small>Cestas</small></div>
+                    <div class="pv-chips"><span>Pais</span><span>Mães</span><span>Aniv.</span></div>
+                    <div class="pv-groups">
+                      <div class="pv-grp g0">
+                        <div class="pv-row"><span>Clássica</span><b>189,00</b></div>
+                        <div class="pv-row"><span>Café Especial</span><b>229,00</b></div>
+                        <div class="pv-row"><span>Kit Vinho</span><b>269,00</b></div>
+                      </div>
+                      <div class="pv-grp g1">
+                        <div class="pv-row"><span>Flor &amp; Sabor</span><b>199,00</b></div>
+                        <div class="pv-row"><span>Doce Abraço</span><b>239,00</b></div>
+                        <div class="pv-row"><span>Chá da Tarde</span><b>219,00</b></div>
+                      </div>
+                      <div class="pv-grp g2">
+                        <div class="pv-row"><span>Festa Caixa</span><b>179,00</b></div>
+                        <div class="pv-row"><span>Brinde Gold</span><b>289,00</b></div>
+                        <div class="pv-row"><span>Surpresa Mix</span><b>159,00</b></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="pv-link"><i></i></div>
+                  <div class="pv-builder">
+                    <div class="pv-top"><span>Monte a sua</span><small>WA</small></div>
+                    <div class="pv-sizes"><span>P</span><span>M</span><span>G</span></div>
+                    <div class="pv-picks">
+                      <div class="pv-pick p0"><span>Vinho tinto</span><i>✓</i></div>
+                      <div class="pv-pick p1"><span>Chocolates</span><i>✓</i></div>
+                      <div class="pv-pick p2"><span>Geleia &amp; frios</span><i>✓</i></div>
+                    </div>
+                    <div class="pv-total">
+                      <span>Total</span>
+                      <b class="t0">R$ 149,00</b>
+                      <b class="t1">R$ 189,00</b>
+                      <b class="t2">R$ 239,00</b>
+                    </div>
+                    <div class="pv-wa-pill">Enviar no WhatsApp</div>
+                  </div>
+                </div>
+              </div>
+            </a>
+            <div class="card-body">
+              <div class="card-meta"><span class="card-type">Catálogo + montador</span><span class="card-index">01</span></div>
+              <h3>Cestas <em>+ monte a sua</em></h3>
+              <p>Catálogo por data comemorativa e montador que envia o pedido pronto no WhatsApp — entregue com painel para você editar tudo manualmente.</p>
+              <ul class="chips"><li>Datas comemorativas</li><li>Monte sua cesta</li><li>Painel de edição</li><li>WhatsApp</li></ul>
+              <div class="card-links">
+                <a class="card-link main" href="https://anadalpozsantos.github.io/amordoce-system/" target="_blank" rel="noopener noreferrer">
+                  <span>Abrir demo</span>
+                  <svg class="i" aria-hidden="true"><use href="#i-up-right"/></svg>
+                </a>
+                <a class="card-link" href="#contato" data-wa data-wa-msg="Olá! Vi o modelo de cestas + Monte sua cesta no portfólio da AURORA e quero saber mais (com painel de edição).">
+                  <span>Quero com painel</span>
+                  <svg class="i i-fill" aria-hidden="true"><use href="#i-wa"/></svg>
+                </a>
+                <!-- Quando o admin.html estiver no ar, apague o botão "Quero com painel" acima e descomente este:
+                <a class="card-link" href="https://anadalpozsantos.github.io/amordoce-system/admin.html" target="_blank" rel="noopener noreferrer">
+                  <span>Painel admin</span>
+                  <svg class="i" aria-hidden="true"><use href="#i-up-right"/></svg>
+                </a>
+                -->
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJETO 2 · Pedido na mesa -->
+          <article class="project-card reveal" data-category="restaurantes" data-tilt data-delay="100">
             <a class="pv-wrap" href="https://anadalpozsantos.github.io/sistema_pedidomesa_AURORA/" target="_blank" rel="noopener noreferrer" data-cursor="Abrir" aria-label="Abrir demo: Pedido na mesa (visão do cliente)">
               <div class="pv pv-system" data-step="0" aria-hidden="true">
                 <span class="pv-badge"><i class="pulse"></i>Demo online</span>
@@ -219,7 +300,7 @@
               </div>
             </a>
             <div class="card-body">
-              <div class="card-meta"><span class="card-type">Sistema web</span><span class="card-index">01</span></div>
+              <div class="card-meta"><span class="card-type">Sistema web</span><span class="card-index">02</span></div>
               <h3>Pedido <em>na mesa</em></h3>
               <p>O cliente pede pelo QR Code. A cozinha recebe na hora.</p>
               <ul class="chips"><li>QR Code</li><li>Tempo real</li></ul>
@@ -236,8 +317,8 @@
             </div>
           </article>
 
-          <!-- PROJETO 2 · Pedido na mesa + histórico -->
-          <article class="project-card reveal" data-category="sistema" data-tilt data-delay="100">
+          <!-- PROJETO 3 · Pedido na mesa + histórico -->
+          <article class="project-card reveal" data-category="restaurantes" data-tilt data-delay="200">
             <a class="pv-wrap" href="https://anadalpozsantos.github.io/sistema_pedidomesa_ehistorico_AURORA/" target="_blank" rel="noopener noreferrer" data-cursor="Abrir" aria-label="Abrir demo: Pedido na mesa + histórico (visão do cliente)">
               <div class="pv pv-history" aria-hidden="true">
                 <div class="pv-stage">
@@ -254,7 +335,7 @@
               </div>
             </a>
             <div class="card-body">
-              <div class="card-meta"><span class="card-type">Sistema web</span><span class="card-index">02</span></div>
+              <div class="card-meta"><span class="card-type">Sistema web</span><span class="card-index">03</span></div>
               <h3>Mesa <em>+ histórico</em></h3>
               <p>Tudo que foi pedido fica salvo e organizado.</p>
               <ul class="chips"><li>Histórico</li><li>Cozinha</li></ul>
@@ -271,8 +352,8 @@
             </div>
           </article>
 
-          <!-- PROJETO 3 · Cardápio + Admin -->
-          <article class="project-card reveal" data-category="catalogo" data-tilt data-delay="200">
+          <!-- PROJETO 4 · Cardápio + Admin -->
+          <article class="project-card reveal" data-category="restaurantes" data-tilt data-delay="300">
             <a class="pv-wrap" href="https://anadalpozsantos.github.io/aurora_cardapioeAdmin/" target="_blank" rel="noopener noreferrer" data-cursor="Abrir" aria-label="Abrir demo: Cardápio + Admin (visão do cliente)">
               <div class="pv pv-menu" data-tab="0" aria-hidden="true">
                 <div class="pv-stage">
@@ -295,7 +376,7 @@
               </div>
             </a>
             <div class="card-body">
-              <div class="card-meta"><span class="card-type">Catálogo + painel</span><span class="card-index">03</span></div>
+              <div class="card-meta"><span class="card-type">Catálogo + painel</span><span class="card-index">04</span></div>
               <h3>Cardápio <em>+ admin</em></h3>
               <p>O dono edita preços e itens. O cardápio atualiza.</p>
               <ul class="chips"><li>Edição fácil</li><li>Celular</li></ul>
@@ -312,8 +393,44 @@
             </div>
           </article>
 
+          <!--
+          ╔══════════════════════════════════════════════════════════════╗
+          ║ MOLDE PARA NOVO PROJETO (copie, descomente e preencha)       ║
+          ╚══════════════════════════════════════════════════════════════╝
+          <article class="project-card reveal" data-category="CATEGORIA" data-tilt data-delay="100">
+            <a class="pv-wrap" href="https://LINK-DA-DEMO" target="_blank" rel="noopener noreferrer" data-cursor="Abrir" aria-label="Abrir demo: NOME">
+              <div class="pv pv-menu" data-tab="0" aria-hidden="true">
+                <span class="pv-badge"><i class="pulse"></i>Demo online</span>
+                <div class="pv-stage">
+                  <div class="pv-phone tall">
+                    <div class="pv-top">Nome da Loja</div>
+                    <div class="pv-row"><span>Item exemplo</span><b>00,00</b></div>
+                    <div class="pv-row"><span>Outro item</span><b>00,00</b></div>
+                  </div>
+                </div>
+              </div>
+            </a>
+            <div class="card-body">
+              <div class="card-meta"><span class="card-type">Tipo do projeto</span><span class="card-index">05</span></div>
+              <h3>Título <em>destaque</em></h3>
+              <p>Descrição curta em uma frase.</p>
+              <ul class="chips"><li>Recurso 1</li><li>Recurso 2</li></ul>
+              <div class="card-links">
+                <a class="card-link main" href="https://LINK-DA-DEMO" target="_blank" rel="noopener noreferrer">
+                  <span>Abrir demo</span>
+                  <svg class="i" aria-hidden="true"><use href="#i-up-right"/></svg>
+                </a>
+                <a class="card-link" href="https://LINK-DO-ADMIN" target="_blank" rel="noopener noreferrer">
+                  <span>Painel admin</span>
+                  <svg class="i" aria-hidden="true"><use href="#i-up-right"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+          -->
+
           <!-- VAGA: a ideia do cliente -->
-          <article class="project-card slot reveal" data-category="slot" data-delay="300">
+          <article class="project-card slot reveal" data-category="slot" data-delay="400">
             <div class="slot-inner">
               <span class="slot-plus"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span>
               <div>
