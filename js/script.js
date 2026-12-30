@@ -417,13 +417,11 @@
      4. PORTFÓLIO — prévias animadas + filtros
      ====================================================================== */
   function previews() {
-    // Histórico: os pedidos vão aparecendo um a um (sem animação, tudo fica visível)
-    const hist = $('.pv-history');
-    const rows = hist ? $$('.pv-order', hist) : [];
-
     if (prefersReduced) return;
 
-    if (hist && rows.length) {
+    $$('.pv-history').forEach((hist) => {
+      const rows = $$('.pv-order', hist);
+      if (!rows.length) return;
       hist.classList.add('anim');
       let n = 0;
       const tick = () => {
@@ -432,27 +430,64 @@
       };
       tick();
       setInterval(tick, 1100);
-    }
+    });
 
-    const sys = $('.pv-system');
-    if (sys) { let s = 0; setInterval(() => { s = (s + 1) % 4; sys.dataset.step = s; }, 2300); }
+    $$('.pv-system').forEach((sys, i) => {
+      let s = i % 4;
+      sys.dataset.step = s;
+      setInterval(() => { s = (s + 1) % 4; sys.dataset.step = s; }, 2300);
+    });
 
-    const menu = $('.pv-menu');
-    if (menu) { let t = 0; setInterval(() => { t = (t + 1) % 3; menu.dataset.tab = t; }, 2600); }
+    $$('.pv-menu, .pv-baskets').forEach((el, i) => {
+      let t = i % 3;
+      el.dataset.tab = t;
+      setInterval(() => { t = (t + 1) % 3; el.dataset.tab = t; }, 2600);
+    });
   }
 
   function filters() {
     const btns = $$('.filter-btn');
-    const cards = $$('.project-card');
     const grid = $('#pf-grid');
+    if (!grid) return;
+    const cards = $$('.project-card', grid);
+
+    // Aceita uma ou mais categorias separadas por espaço em data-category
+    const matchCategory = (card, f) => {
+      if (f === 'all') return true;
+      const cats = (card.dataset.category || '').trim().split(/\s+/);
+      return cats.includes(f);
+    };
+
+    // Ajusta a grade automaticamente para nunca sobrar buraco (1, 2, 3, 4, 5+ cards)
+    const updateLayout = (f) => {
+      const shown = cards.filter((c) => !c.classList.contains('slot') && matchCategory(c, f));
+      const hasFeat = shown.some((c) => c.classList.contains('featured'));
+      const rest = shown.filter((c) => !c.classList.contains('featured'));
+
+      cards.forEach((c) => c.classList.remove('auto-wide'));
+      grid.classList.remove('solo', 'duo', 'trio', 'rest-3');
+
+      if (shown.length === 1) {
+        grid.classList.add('solo');
+      } else if (shown.length === 2) {
+        grid.classList.add('duo');
+      } else if (shown.length === 3 && !hasFeat) {
+        grid.classList.add('trio');
+      } else if (hasFeat && rest.length === 3) {
+        grid.classList.add('rest-3');
+      } else if (hasFeat && rest.length > 1 && rest.length % 2 === 1) {
+        rest[rest.length - 1].classList.add('auto-wide');
+      } else if (!hasFeat && shown.length > 3 && shown.length % 2 === 1) {
+        shown[shown.length - 1].classList.add('auto-wide');
+      }
+    };
+
     btns.forEach((b) => b.addEventListener('click', () => {
       btns.forEach((x) => { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', String(x === b)); });
       const f = b.dataset.filter;
-      let visible = 0;
       cards.forEach((c) => {
-        const show = f === 'all' || c.dataset.category === f;
+        const show = matchCategory(c, f);
         if (show) {
-          visible++;
           c.hidden = false;
           requestAnimationFrame(() => requestAnimationFrame(() => c.classList.remove('is-out')));
         } else {
@@ -460,10 +495,10 @@
           setTimeout(() => { if (c.classList.contains('is-out')) c.hidden = true; }, 380);
         }
       });
-      // 1 projeto = destaque em largura total · 2 projetos = lado a lado
-      grid.classList.toggle('solo', visible === 1);
-      grid.classList.toggle('duo', visible === 2);
+      updateLayout(f);
     }));
+
+    updateLayout('all');
   }
 
   /* ======================================================================
